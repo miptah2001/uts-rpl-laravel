@@ -1,0 +1,20 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Peminjaman extends Model
+{
+    protected $table = 'peminjamans';
+    protected $guarded = [];
+
+    public function anggota()
+    {
+        return $this->belongsTO(Anggota::class);
+    }
+    public function buku()
+    {
+        return $this->belongsToMany(Buku::class, 'peminjaman_bukus');
+    }
+}
